@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Rey's World</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        body {
+            background-image: url("images/cat_30.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+        }
+
+        .credit {
+            padding: 0.6rem 0.9rem;
+            margin: 0;
+            background: rgba(255, 255, 255, 0.88);
+            display: inline-block;
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        body:not(.started) .credit {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(1.35rem, 4.5vw, 2.25rem);
+            text-align: center;
+            max-width: min(92vw, 34rem);
+            z-index: 10;
+        }
+
+        .credit a {
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            cursor: pointer;
+            border: 3px solid #000;
+            box-sizing: border-box;
+            vertical-align: middle;
+        }
+
+        img:hover {
+            transform: scale(1.06);
+            filter: brightness(1.12) contrast(1.05);
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+            filter: grayscale(100%);
+        }
+
+        div {
+            display:inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="credit">IT'S REY'S WORLD AND WE ARE JUST LIVING IN IT.</div>
+    
+    <script>
+        // define your "batch of images" in an array (filenames match disk: mixed .jpeg / .JPG / .jpg)
+        var catFiles = [
+                "cat_1.jpeg",
+                "cat_2.JPG",
+                "cat_3.jpeg",
+                "cat_4.jpeg",
+                "cat_5.JPG",
+                "cat_6.jpeg",
+                "cat_7.jpeg",
+                "cat_8.jpeg",
+                "cat_9.jpg",
+                "cat_10.jpeg",
+                "cat_11.JPG",
+                "cat_12.jpeg",
+                "cat_13.JPG",
+                "cat_14.jpg",
+                "cat_15.jpeg",
+                "cat_16.jpg",
+                "cat_17.JPG",
+                "cat_18.jpeg",
+                "cat_19.jpeg",
+                "cat_20.jpg",
+                "cat_21.jpeg",
+                "cat_22.jpeg",
+                "cat_23.jpeg",
+                "cat_24.jpeg",
+                "cat_25.jpeg",
+                "cat_26.jpeg",
+                "cat_27.jpeg",
+                "cat_28.jpeg",
+                "cat_29.jpeg",
+                "cat_30.jpeg",
+                "cat_31.jpeg",
+                "cat_32.jpeg",
+                "cat_33.jpeg",
+                "cat_34.jpeg",
+                "cat_35.jpeg",
+                "cat_36.jpeg",
+                "cat_37.jpeg",
+                "cat_38.jpeg",
+                "cat_39.jpeg",
+                "cat_40.jpeg",
+                "cat_41.jpeg",
+                "cat_42.jpeg",
+                "cat_43.jpeg",
+                "cat_44.jpeg",
+                "cat_45.jpeg",
+                "cat_46.JPG",
+                "cat_47.JPG",
+                "cat_48.jpeg",
+                "cat_49.JPG",
+                "cat_50.JPG",
+                "cat_51.JPG",
+                "cat_52.JPG",
+                "cat_53.JPG",
+                "cat_54.JPG",
+                "cat_55.JPG",
+                "cat_56.JPG",
+                "cat_57.JPG",
+                "cat_58.jpeg",
+                "cat_59.JPG",
+                "cat_60.JPG",
+                "cat_61.JPG",
+                "cat_62.JPG",
+                "cat_63.jpeg",
+                "cat_64.jpeg",
+                "cat_65.jpeg",
+                "cat_66.jpeg",
+                "cat_67.jpeg",
+                "cat_68.JPG",
+                "cat_69.JPG",
+                "cat_70.jpeg",
+                "cat_71.JPG",
+                "cat_72.JPG",
+                "cat_73.jpeg",
+                "cat_74.JPG",
+                "cat_75.jpeg",
+                "cat_76.jpeg",
+                "cat_77.jpeg",
+                "cat_78.JPG",
+                "cat_79.jpeg",
+                "cat_80.jpeg",
+                "cat_81.jpeg",
+                "cat_82.jpeg",
+                "cat_83.jpeg",
+                "cat_84.JPG",
+                "cat_85.jpeg",
+                "cat_86.jpeg",
+                "cat_87.JPG",
+                "cat_88.jpeg",
+                "cat_89.jpeg",
+                "cat_90.jpeg",
+                "cat_91.jpeg",
+                "cat_92.jpeg",
+                "cat_93.jpeg",
+                "cat_94.jpeg",
+                "cat_95.jpeg",
+                "cat_96.JPG",
+                "cat_97.jpeg",
+                "cat_98.JPG",
+                "cat_99.JPG",
+                "cat_100.JPG"
+            ];
+        var images = catFiles.map(function (name) {
+            return "<img src='images/" + name + "'>";
+        });
+
+        // this function randomly picks an image from the batch
+        function random_image() {
+            return Math.floor(Math.random() * images.length);
+        }
+
+        // this function adds the randomly-selected image to the page
+        function add_image() {
+
+            // first you make a new div for the image.
+            var new_image = document.createElement('div');
+
+            // then you set the div's inner-HTML, ie its content, to the chosen img tag
+            new_image.innerHTML = images[random_image()];
+
+            // these two lines pick a random width for the image.
+            // 300 is the MAX width, and 100 is the MIN width.
+            var random_width = Math.floor(Math.random() * (400 - 200 + 1) + 200);
+            var random_width_pixels = random_width + "px";
+
+            // assign that random width to the new image
+            new_image.style.width = random_width_pixels;
+
+            // add the new image to the document's body (so it's visible!)
+            document.body.prepend(new_image);
+
+            // last step! set up the click. 
+            // You want your image to 'listen' for clicks. When its clicked, it adds a new image.
+            new_image.addEventListener('click', add_image);
+        }
+
+        // no image until the first click (links still work; click empty page to start)
+        function startOnFirstClick(e) {
+            if (e.target.closest("a")) return;
+            document.body.removeEventListener("click", startOnFirstClick);
+            document.body.classList.add("started");
+            add_image();
+        }
+        document.body.addEventListener("click", startOnFirstClick);
+    </script>
+</body>
+
+</html>
